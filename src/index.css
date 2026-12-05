@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f4f7fc;
+    color: #0b1120;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #050814;
+    color: #f8fafc;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom desktop cursor active class managed by CustomCursor component */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.quantum-cursor-active,
+  html.quantum-cursor-active body,
+  html.quantum-cursor-active a,
+  html.quantum-cursor-active button,
+  html.quantum-cursor-active [role="button"],
+  html.quantum-cursor-active input,
+  html.quantum-cursor-active textarea {
+    cursor: none !important;
+  }
+}
+
+/* Subtle perspective grid movement */
+@keyframes quantum-grid-drift {
+  0% {
+    transform: perspective(680px) rotateX(62deg) translateY(0px);
+  }
+  100% {
+    transform: perspective(680px) rotateX(62deg) translateY(48px);
+  }
+}
+
+@keyframes aurora-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes aurora-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(1.08);
+  }
+}
+
+.animate-quantum-grid {
+  animation: quantum-grid-drift 9s linear infinite;
+}
+
+.animate-aurora-a {
+  animation: aurora-float-a 18s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: aurora-float-b 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-quantum-grid,
+  .animate-aurora-a,
+  .animate-aurora-b {
+    animation: none !important;
+  }
+}
